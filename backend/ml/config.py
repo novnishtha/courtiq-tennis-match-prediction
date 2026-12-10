@@ -27,8 +27,8 @@ def load_local_env(env_path: Path | None = None) -> None:
 
 load_local_env()
 
-# Data paths (kept in workspace/data as requested)
-DATA_DIR = WORKSPACE_DIR / "data"
+# Data paths (inside repository root)
+DATA_DIR = PACKAGE_DIR / "data"
 RAW_ATP_DIR = DATA_DIR / "raw" / "atp"
 RAW_MATCHES_DIR = RAW_ATP_DIR / "matches"
 RAW_PLAYERS_FILE = RAW_ATP_DIR / "players" / "atp_players.csv"
