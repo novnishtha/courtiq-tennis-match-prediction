@@ -6,10 +6,10 @@ This document describes the production architecture, tools, technologies, and de
 
 ## 1. System Overview
 
-CourtIQ separates its presentation layer, machine learning API, and relational database into three independent tiers:
+CourtIQ separates its presentation layer, machine learning API, and relational database into three independent cloud-hosted tiers:
 
 1. **Frontend (Vercel):** A responsive React + TypeScript web application served globally over HTTPS.
-2. **Backend API (Docker + FastAPI):** A containerized Python service that runs pre-match feature computation, machine learning inference (XGBoost, Logistic Regression, Random Forest), TreeSHAP explanations, and AI scouting report generation.
+2. **Backend API (Render + Docker + FastAPI):** A containerized Python service built from `backend/Dockerfile` and `render.yaml` that runs pre-match feature computation, machine learning inference (XGBoost, Logistic Regression, Random Forest), TreeSHAP explanations, and AI scouting report generation.
 3. **Database (Neon PostgreSQL):** A managed cloud PostgreSQL database storing cleaned ATP player profiles, surface statistics, historical matches (2000–2026), and ATP ranking history.
 
 ```text
@@ -19,10 +19,7 @@ User Browser
 Vercel (React + TypeScript + Vite Frontend)
    │
    ▼ HTTPS REST API (/api/*)
-Cloudflare Tunnel / Container Host
-   │
-   ▼ Port 8000
-Docker Container (Python 3.11 + FastAPI + Uvicorn + XGBoost v3)
+Render Web Service (Docker: Python 3.11 + FastAPI + Uvicorn + XGBoost v3)
    │
    ▼ SSL (psycopg + SQLAlchemy)
 Neon Cloud PostgreSQL (players, player_surface_stats, matches, rankings)
@@ -46,6 +43,7 @@ Neon Cloud PostgreSQL (players, player_surface_stats, matches, rankings)
 - **FastAPI & Uvicorn:** High-performance REST API framework with automatic schema validation (Pydantic) and CORS support.
 - **XGBoost, Scikit-learn, Pandas, NumPy, SciPy:** Powers the Version 3 pre-match prediction engine (26 non-redundant features, Dynamic-K/Inactivity-Decay Elo, and TreeSHAP per-match feature attributions).
 - **LLM Integration (`backend/ml/llm_explainer.py`):** Generates readable pre-match scouting reports and Q&A responses using Gemini, OpenAI-compatible APIs, or a deterministic grounded template fallback.
+- **Render:** Cloud platform hosting the containerized FastAPI backend via `render.yaml` with automatic HTTPS and `/api/health` health checks.
 
 ### Database
 - **PostgreSQL 16 (Neon Cloud):** Managed serverless PostgreSQL database with SSL enabled (`sslmode=require`).
@@ -56,10 +54,9 @@ Neon Cloud PostgreSQL (players, player_surface_stats, matches, rankings)
   - `matches`: 70,035 cleaned ATP tour-level singles matches (2000–2026)
   - `rankings`: 805,316 historical ATP ranking snapshots
 
-### Containerization, Networking & Version Control
+### Containerization & Version Control
 - **Docker & Docker Compose:** Packages the FastAPI backend, ML dependencies (`libgomp1`, `xgboost`, `scikit-learn`), and trained `v3` models into a portable container (`backend/Dockerfile`).
-- **Cloudflare Tunnel (`cloudflared`):** Provides an encrypted HTTPS endpoint that routes public API traffic securely to the containerized backend.
-- **Git & GitHub:** Source control and automated deployment trigger for Vercel.
+- **Git & GitHub:** Source control and automated CI/CD deployment trigger for both Render and Vercel.
 
 ---
 
@@ -81,8 +78,10 @@ tennis-match-prediction-system/
 ├── frontend/
 │   ├── src/                 # React pages, components, API client, and types
 │   └── vercel.json          # Vercel SPA routing configuration
+├── data/                    # Raw and processed ATP datasets (2000–2026)
 ├── docs/                    # Project documentation and notebooks
-├── docker-compose.yml       # Container orchestration for API and PostgreSQL
+├── docker-compose.yml       # Local container orchestration for API and PostgreSQL
+├── render.yaml              # Render Blueprint configuration for Docker deployment
 ├── .env.example             # Environment variable template
 └── .gitignore
 ```
@@ -102,26 +101,21 @@ tennis-match-prediction-system/
    python database/migrate_to_postgres.py
    ```
 
-### Step 2: Backend Container (Docker)
-1. Configure environment variables in `.env`:
+### Step 2: Backend Deployment (Render + Docker)
+1. Connect the GitHub repository in **Render** (using `render.yaml` or a Docker Web Service pointing to `backend/Dockerfile` with build context `.`).
+2. Configure environment variables in Render:
    - `DATABASE_URL`: Neon PostgreSQL connection string
    - `CORS_ORIGINS`: Deployed Vercel frontend URL
    - Optional keys: `GEMINI_API_KEY`, `OPENAI_API_KEY`, `TENNIS_API_KEY`
-2. Build and start the containerized API:
-   ```powershell
-   docker compose up --build -d api
-   ```
-3. Verify the service is healthy at `http://localhost:8000/api/health`.
-4. Expose the HTTPS endpoint using Cloudflare Tunnel (`cloudflared tunnel --url http://localhost:8000`) or a cloud container host.
+3. Deploy and verify the service health at `https://<your-render-service>.onrender.com/api/health`.
 
 ### Step 3: Frontend Deployment (Vercel)
-1. Push the repository to GitHub.
-2. Import the repository in **Vercel** with:
+1. Import the GitHub repository in **Vercel** with:
    - **Root Directory:** `frontend`
    - **Framework Preset:** `Vite`
    - **Build Command:** `npm run build`
    - **Output Directory:** `dist`
-3. Set the environment variable `VITE_API_BASE_URL` to the HTTPS backend URL and deploy.
+2. Set the environment variable `VITE_API_BASE_URL` to your Render backend URL (`https://<your-render-service>.onrender.com`) and deploy.
 
 ---
 
