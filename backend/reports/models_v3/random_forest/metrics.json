@@ -1,0 +1,56 @@
+{
+  "model_slug": "random_forest",
+  "model_name": "Random Forest (v3)",
+  "train_years": "2010-2021",
+  "val_years": "2022-2023",
+  "test_years": "2024-2025",
+  "best_params": {
+    "n_estimators": 400,
+    "max_depth": 14,
+    "min_samples_leaf": 25,
+    "n_features": 26,
+    "elo": "dynamic_k_decay"
+  },
+  "validation": {
+    "accuracy": 0.6623,
+    "roc_auc": 0.7267,
+    "log_loss": 0.6083,
+    "brier_score": 0.2107,
+    "f1_score": 0.6693,
+    "n_samples": 5437
+  },
+  "test": {
+    "accuracy": 0.6484,
+    "roc_auc": 0.7157,
+    "log_loss": 0.6152,
+    "brier_score": 0.2141,
+    "f1_score": 0.6518,
+    "n_samples": 5401
+  },
+  "test_by_surface": {
+    "Hard": {
+      "accuracy": 0.6463,
+      "roc_auc": 0.7174,
+      "log_loss": 0.6141,
+      "brier_score": 0.2138,
+      "f1_score": 0.6469,
+      "n_samples": 3172
+    },
+    "Clay": {
+      "accuracy": 0.6485,
+      "roc_auc": 0.7108,
+      "log_loss": 0.6192,
+      "brier_score": 0.2156,
+      "f1_score": 0.659,
+      "n_samples": 1613
+    },
+    "Grass": {
+      "accuracy": 0.6591,
+      "roc_auc": 0.7212,
+      "log_loss": 0.6099,
+      "brier_score": 0.212,
+      "f1_score": 0.6569,
+      "n_samples": 616
+    }
+  }
+}

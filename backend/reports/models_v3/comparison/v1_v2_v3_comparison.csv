@@ -1,0 +1,19 @@
+model,version,split,accuracy,roc_auc,log_loss,brier_score,f1_score
+Logistic Regression,v1 (92 feats),validation,0.6651,0.7316,0.6037,0.209,0.6663
+Logistic Regression,v1 (92 feats),test,0.6499,0.7165,0.6151,0.2141,0.6503
+Logistic Regression,v2 (26 feats),validation,0.6612,0.7297,0.6058,0.2097,0.6637
+Logistic Regression,v2 (26 feats),test,0.6477,0.7179,0.6138,0.2135,0.647
+Logistic Regression,v3 (26 + DynElo),validation,0.6621,0.7296,0.606,0.2098,0.6634
+Logistic Regression,v3 (26 + DynElo),test,0.6495,0.7175,0.6142,0.2136,0.6487
+Random Forest,v1 (92 feats),validation,0.6566,0.7262,0.6088,0.2109,0.6664
+Random Forest,v1 (92 feats),test,0.6484,0.7151,0.6155,0.2142,0.6548
+Random Forest,v2 (26 feats),validation,0.6629,0.7263,0.6086,0.2109,0.6717
+Random Forest,v2 (26 feats),test,0.6454,0.715,0.6156,0.2143,0.6491
+Random Forest,v3 (26 + DynElo),validation,0.6623,0.7267,0.6083,0.2107,0.6693
+Random Forest,v3 (26 + DynElo),test,0.6484,0.7157,0.6152,0.2141,0.6518
+XGBoost,v1 (92 feats),validation,0.6592,0.7311,0.6046,0.2093,0.6668
+XGBoost,v1 (92 feats),test,0.651,0.7197,0.6127,0.2132,0.6575
+XGBoost,v2 (26 feats),validation,0.6621,0.7288,0.6065,0.21,0.6707
+XGBoost,v2 (26 feats),test,0.6512,0.7181,0.614,0.2136,0.6562
+XGBoost,v3 (26 + DynElo),validation,0.6612,0.7282,0.6066,0.2101,0.6676
+XGBoost,v3 (26 + DynElo),test,0.6462,0.718,0.6137,0.2135,0.6516

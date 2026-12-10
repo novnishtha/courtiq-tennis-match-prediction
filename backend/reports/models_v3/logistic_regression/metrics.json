@@ -1,0 +1,54 @@
+{
+  "model_slug": "logistic_regression",
+  "model_name": "Logistic Regression (v3)",
+  "train_years": "2010-2021",
+  "val_years": "2022-2023",
+  "test_years": "2024-2025",
+  "best_params": {
+    "C": 0.5,
+    "n_features": 26,
+    "elo": "dynamic_k_decay"
+  },
+  "validation": {
+    "accuracy": 0.6621,
+    "roc_auc": 0.7296,
+    "log_loss": 0.606,
+    "brier_score": 0.2098,
+    "f1_score": 0.6634,
+    "n_samples": 5437
+  },
+  "test": {
+    "accuracy": 0.6495,
+    "roc_auc": 0.7175,
+    "log_loss": 0.6142,
+    "brier_score": 0.2136,
+    "f1_score": 0.6487,
+    "n_samples": 5401
+  },
+  "test_by_surface": {
+    "Hard": {
+      "accuracy": 0.6501,
+      "roc_auc": 0.7223,
+      "log_loss": 0.6115,
+      "brier_score": 0.2124,
+      "f1_score": 0.6498,
+      "n_samples": 3172
+    },
+    "Clay": {
+      "accuracy": 0.6466,
+      "roc_auc": 0.709,
+      "log_loss": 0.6203,
+      "brier_score": 0.2162,
+      "f1_score": 0.646,
+      "n_samples": 1613
+    },
+    "Grass": {
+      "accuracy": 0.6542,
+      "roc_auc": 0.7177,
+      "log_loss": 0.6124,
+      "brier_score": 0.2132,
+      "f1_score": 0.6502,
+      "n_samples": 616
+    }
+  }
+}

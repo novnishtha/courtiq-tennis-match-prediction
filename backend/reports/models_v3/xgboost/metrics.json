@@ -1,0 +1,58 @@
+{
+  "model_slug": "xgboost",
+  "model_name": "XGBoost (v3)",
+  "train_years": "2010-2021",
+  "val_years": "2022-2023",
+  "test_years": "2024-2025",
+  "best_params": {
+    "max_depth": 5,
+    "learning_rate": 0.03,
+    "min_child_weight": 20,
+    "reg_lambda": 5.0,
+    "best_iteration": 250,
+    "n_features": 26,
+    "elo": "dynamic_k_decay"
+  },
+  "validation": {
+    "accuracy": 0.6612,
+    "roc_auc": 0.7282,
+    "log_loss": 0.6066,
+    "brier_score": 0.2101,
+    "f1_score": 0.6676,
+    "n_samples": 5437
+  },
+  "test": {
+    "accuracy": 0.6462,
+    "roc_auc": 0.718,
+    "log_loss": 0.6137,
+    "brier_score": 0.2135,
+    "f1_score": 0.6516,
+    "n_samples": 5401
+  },
+  "test_by_surface": {
+    "Hard": {
+      "accuracy": 0.6434,
+      "roc_auc": 0.7184,
+      "log_loss": 0.6144,
+      "brier_score": 0.2138,
+      "f1_score": 0.648,
+      "n_samples": 3172
+    },
+    "Clay": {
+      "accuracy": 0.6435,
+      "roc_auc": 0.7173,
+      "log_loss": 0.6133,
+      "brier_score": 0.2133,
+      "f1_score": 0.6521,
+      "n_samples": 1613
+    },
+    "Grass": {
+      "accuracy": 0.6672,
+      "roc_auc": 0.7213,
+      "log_loss": 0.611,
+      "brier_score": 0.2125,
+      "f1_score": 0.6688,
+      "n_samples": 616
+    }
+  }
+}
