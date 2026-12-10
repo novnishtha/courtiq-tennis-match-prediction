@@ -94,7 +94,13 @@ class TennisInferenceEngine:
             quoted_cols = ", ".join(f'"{c}"' for c in match_cols)
             self.matches = pd.read_sql(f"SELECT {quoted_cols} FROM matches", pg_eng)
         else:
-            self.profiles = pd.read_csv(processed_dir / "player_profiles.csv")
+            profiles_path = processed_dir / "player_profiles.csv"
+            if not profiles_path.exists():
+                raise FileNotFoundError(
+                    f"'{profiles_path}' not found and DATABASE_URL is not set. "
+                    "Set DATABASE_URL to your PostgreSQL connection string in your environment variables."
+                )
+            self.profiles = pd.read_csv(profiles_path)
             self.surface_stats = pd.read_csv(processed_dir / "player_surface_stats.csv")
             self.dyn_elo = pd.read_csv(models_dir / "player_dyn_elo.csv")
             self.matches = pd.read_csv(
